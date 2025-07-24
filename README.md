@@ -1,4 +1,9 @@
+<div align="left">
+  <img src="doc-assets/main_wall.webp" alt="Main poster of Online Banking System"/>
+</div>
+
 <h2 align="center">Banking System – With Enterprice Java Beans(EJB) and Time Services</h2>
+<h4 align="center">Empowering enterprise banking through EJB-driven architecture and secure transactional flow</h4>
 
 ## Overview
 
@@ -7,6 +12,10 @@ This project represents a full-fledged enterprise-grade banking system developed
 The primary goal of this project is to simulate the real-world operation of a secure fund transfer system within a banking environment. It incorporates advanced Enterprise JavaBeans (EJB) services like TimerService, interceptors, and managed transactions, alongside modern ORM, caching, and testing methodologies. The project showcases a robust and maintainable solution that is scalable, secure, and suitable for both academic evaluation and real-world banking simulations.
 
 ## System Architecture
+
+<div align="center">
+  <img src="doc-assets/obs_sequence_diagram.webp" alt="Online Banking system home page"/>
+</div>
 
 The application is architected as a modular enterprise system, split into distinct modules: `banking-user`, `banking-account`, `banking-core`, and `banking-web`. Each module is responsible for encapsulating specific functionality. For instance, user management operations are handled by the `banking-user` module, while core logic such as interceptors and utility classes are located in the `banking-core` module. 
 
@@ -23,6 +32,18 @@ Scheduled transfers are managed via EJB `TimerService`, ensuring that transactio
 The application supports custom exceptions such as `PendingUserAccessViolationException`, used to control system access for unapproved user registrations. Exception mapping is also extended to custom JSP error pages, ensuring clear communication to end users.
 
 Interceptors are a core feature of this system. They are employed to log system behavior, track user actions (such as login attempts), monitor execution times of fund transfers, and ensure auditability of scheduled processes. Each interceptor writes to its own designated log file, allowing fine-grained analysis.
+
+<div align="center">
+  <img src="doc-assets/ui/home.webp" alt="Online Banking system home page" width="49%"/>
+  <img src="doc-assets/ui/login.webp" alt="Online Banking system Login page" width="49%"/>
+  <img src="doc-assets/ui/user_dashboard.webp" alt="Online Banking system user dashboard page" width="49%"/>
+  <img src="doc-assets/ui/new_fund_transfer.webp" alt="Online Banking system new funf transfer page" width="49%"/>
+  <img src="doc-assets/ui/admin_home.webp" alt="Online Banking system admin home page" width="49%"/>
+  <img src="doc-assets/ui/pending_user_manage.webp" alt="Online Banking system admin user manage page" width="49%"/>
+  <img src="doc-assets/ui/user_reject_notice.webp" alt="Online Banking system user reject notice page" width="49%"/>
+  <img src="doc-assets/ui/pending_user_still_not_approved_notice.webp" alt="Online Banking system user still not approved page" width="49%"/>
+  <img src="doc-assets/ui/unauthorized_access.webp" alt="Online Banking system unauthorized access page" width="49%"/>
+</div>
 
 ## Security and Access Control
 
@@ -52,13 +73,27 @@ To ensure the robustness and responsiveness of the system under varying loads, m
 
 During the **Apache Benchmark** phase, specific endpoints such as `/login.jsp` and `/user/index.jsp` were tested for latency and throughput. The benchmarking involved simulating multiple concurrent requests (e.g., 50 to 100 users) and measuring the time taken to serve each request, total time taken for all requests, and failed request counts. These metrics helped verify the baseline performance and responsiveness of static and session-protected pages.
 
-For more complex and stateful operations, **Apache JMeter** was utilized to simulate user scenarios such as **logging in** and **initiating 50 simultaneous fund transfers**. To maintain authentication sessions, the test plan was equipped with an `HTTP Cookie Manager`, and pre-login requests were configured to establish valid user sessions. This allowed the simulation of realistic load on the fund transfer process, including both immediate and scheduled transfer operations.  
+For more complex and stateful operations, **Apache JMeter** was utilized to simulate user scenarios such as **logging in** and **initiating 20 simultaneous fund transfers**. To maintain authentication sessions, the test plan was equipped with an `HTTP Cookie Manager`, and pre-login requests were configured to establish valid user sessions. This allowed the simulation of realistic load on the fund transfer process, including both immediate and scheduled transfer operations.
 
-JMeter also facilitated measuring throughput, average response time, and error rates. Special attention was given to concurrency scenarios and the impact of internal session validation, transaction locking, and fund availability during concurrent transfers.  
+<div align="center">
+  <img src="doc-assets/test/measure_login_and_home_page_load_time.webp" alt="measure login and home page load time" width="49%"/>
+  <img src="doc-assets/test/20_simultaneous_fund_transfers.webp" alt="20 simultaneous fund transfers" width="49%"/>
+</div>
+
+JMeter also facilitated measuring throughput, average response time, and error rates. Special attention was given to concurrency scenarios and the impact of internal session validation, transaction locking, and fund availability during concurrent transfers.
+
+<div align="center">
+  <img src="doc-assets/test/page_refresh_underload.webp" alt="page refresh under load.webp" width="49%"/>
+  <img src="doc-assets/test/concurrent_login.webp" alt="concurrent login" width="49%"/>
+</div>
 
 Logs recorded during these operations (especially `fund_transfer_logger.log`) further confirmed the transaction execution times, typically ranging between **116 ms and 260 ms**, while scheduled interest calculations (via `daily_interest_calculation_logger.log`) consistently executed in **1.4 to 1.5 seconds**. These results validated the system’s efficiency and confirmed its capability to handle realistic banking operations with acceptable performance margins.
 
 Together, these performance tests provided confidence in the system's scalability and readiness for concurrent usage in controlled environments.
+
+<div align="center">
+  <img src="doc-assets/test/start_10_shedulers_simultaneously.webp" alt="start 10 shedulers simultaneously" width="49%"/>
+</div>
 
 ## Technologies Used
 
@@ -88,7 +123,7 @@ Although the current system is functionally complete, further enhancements can b
 
 ## License
 
-This project is licensed under the MIT License. See the LICENSE file for more details.
+This project is licensed under the MIT License. See the [LICENSE](https://github.com/dulanjayabhanu/Online-Banking-System/blob/main/LICENSE) file for more details.
 
 >Note :<br/>
 >This project is developed purely for educational and demonstration purposes. All features and data are fictional and intended to illustrate advanced concepts in enterprise software development.
