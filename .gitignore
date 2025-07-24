@@ -1,0 +1,124 @@
+# =========================================
+# Build output directories
+# =========================================
+target/
+build/
+out/
+*/target/
+*/build/
+
+# =========================================
+# Maven wrapper
+# =========================================
+.mvn/
+!.mvn/wrapper/maven-wrapper.jar
+
+# =========================================
+# Compiled class files
+# =========================================
+*.class
+
+# =========================================
+# Package archives
+# =========================================
+*.jar
+*.war
+*.ear
+
+# =========================================
+# Log files
+# =========================================
+*.log
+*.log.*
+*.log.lck
+logs/
+**/logs/
+**/*.log
+
+# =========================================
+# Sensitive or local configuration files
+# =========================================
+*.env
+*.local
+*.secret
+*.key
+*.pem
+*.cert
+*.crt
+*.der
+*.keystore
+
+# =========================================
+# IntelliJ IDEA
+# =========================================
+.idea/
+*.iws
+*.iml
+*.ipr
+.idea/modules.xml
+.idea/jarRepositories.xml
+.idea/compiler.xml
+.idea/libraries/
+
+# =========================================
+# Eclipse
+# =========================================
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings/
+.springBeans
+.sts4-cache
+
+# =========================================
+# NetBeans
+# =========================================
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+
+# =========================================
+# VS Code
+# =========================================
+.vscode/
+
+# =========================================
+# OS-specific files
+# =========================================
+.DS_Store
+Thumbs.db
+ehthumbs.db
+desktop.ini
+
+# =========================================
+# Temporary and backup files
+# =========================================
+*.tmp
+*.bak
+*.old
+*.swp
+*.swo
+*.orig
+
+# =========================================
+# Test/Benchmark tool outputs (e.g. JMeter)
+# =========================================
+*.jtl
+*.jmx.backup
+jmeter-temp/
+ab-test-output/
+
+# =========================================
+# Cache and temp files
+# =========================================
+.cache/
+*.cache
+*.hprof
+
+# =========================================
+# IntelliJ Run Configuration
+# =========================================
+.idea/runConfigurations/
